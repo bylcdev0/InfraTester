@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Teclado ABNT2 - Réplica EXATA de Teclado Físico Real (Visto de Cima)
+   Layout contínuo sem espaços, TODAS as teclas presentes
+   ========================================================================== */
+
+/* ==========================================================================
+   Container Principal
+   ========================================================================== */
+.keyboard-test-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.keyboard-container-physical {
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 32px 32px 24px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  position: relative;
+}
+
+/* ==========================================================================
+   Header Interno
+   ========================================================================== */
+.keyboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.progress-container { width: 100%; }
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a0a0b0;
+  margin-bottom: 8px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.progress-text { color: #a0a0b0; }
+.progress-percent { color: #10b981; font-weight: 700; }
+
+.progress-bar {
+  height: 6px;
+  background: #252540;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+  width: 0%;
+  transition: width 0.15s ease-out;
+  border-radius: 3px;
+}
+
+.pressed-keys {
+  min-height: 32px;
+  padding: 12px 16px;
+  background: #151528;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  text-align: center;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 14px;
+  color: #3b82f6;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s ease;
+}
+
+/* ==========================================================================
+   LAYOUT DO TECLADO FÍSICO CONTÍNUO - SEM ESPAÇOS
+   ========================================================================== */
+.keyboard-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ==========================================================================
+   LINHAS DO TECLADO - Stagger Físico Real
+   ========================================================================== */
+.kbd-row {
+  display: flex;
+  gap: 4px;
+}
+
+/* Offsets (stagger) de cada linha - teclado físico real ABNT2 */
+.kbd-row.row-func      { padding-left: 0; }                              /* Linha 1: Funções */
+.kbd-row.row-numbers   { padding-left: calc(var(--key-unit) * 0.25); }   /* Linha 2: Números - 1/4 */
+.kbd-row.row-qwerty    { padding-left: calc(var(--key-unit) * 0.5); }    /* Linha 3: QWERTY - 1/2 */
+.kbd-row.row-asdf      { padding-left: calc(var(--key-unit) * 0.75); }   /* Linha 4: ASDF - 3/4 */
+.kbd-row.row-zxcv      { padding-left: calc(var(--key-unit) * 1.25); }   /* Linha 5: ZXCV - 1.25 */
+.kbd-row.row-modifiers { padding-left: 0; }                              /* Linha 6: Modificadores */
+.kbd-row.row-nav       { padding-left: 0; }                              /* Linha 7: Navegação (Insert/Home/PgUp/Del/End/PgDn) */
+.kbd-row.row-arrows    { padding-left: calc(var(--key-unit) * 4.5); }    /* Linha 8: Setas centralizadas */
+
+/* Layout especial das setas (inverso-T) - override para linha 8 */
+.kbd-row.row-arrows {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  padding-left: 0 !important;
+}
+
+/* Container das setas em formato inverso-T */
+.arrows-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrows-row-top {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.arrows-row-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Numpad integrado na mesma grade - 4 colunas alinhadas à direita */
+.kbd-row .numpad-section {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Tecla Individual - Réplica EXATA
+   ========================================================================== */
+:root {
+  --key-unit: 46px;
+  --key-gap: 4px;
+}
+
+.key {
+  width: var(--key-unit);
+  height: var(--key-unit);
+  min-width: var(--key-unit);
+  aspect-ratio: 1;
+  
+  background: #25253d;
+  border: 1px solid #2d2d45;
+  border-radius: 8px;
+  color: #e8e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  
+  box-shadow: 
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(255, 255, 255, 0.02);
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 4px;
+  
+  user-select: none;
+  cursor: default;
+  touch-action: manipulation;
+  transition: 
+    background 0.08s ease,
+    transform 0.04s ease,
+    box-shadow 0.08s ease,
+    border-color 0.08s ease;
+  position: relative;
+}
+
+.key-main { font-size: 13px; font-weight: 700; line-height: 1; text-transform: uppercase; }
+.key-sub  { font-size: 9px; font-weight: 500; opacity: 0.55; line-height: 1; text-transform: uppercase; }
+.key-icon { font-size: 14px; line-height: 1; opacity: 0.8; }
+
+/* ==========================================================================
+   Larguras das Teclas (Base: 46px = 1 unidade)
+   ========================================================================== */
+.key-std       { width: calc(var(--key-unit) * 1); }       /* 46px */
+.key-tab       { width: calc(var(--key-unit) * 1.25); }    /* 57.5px */
+.key-caps      { width: calc(var(--key-unit) * 1.25); }    /* 57.5px */
+.key-shift     { width: calc(var(--key-unit) * 1.75); }    /* 80.5px */
+.key-bs        { width: calc(var(--key-unit) * 1.25); }    /* 57.5px */
+.key-enter     { width: calc(var(--key-unit) * 2.25); }    /* 103.5px */
+.key-space     { width: calc(var(--key-unit) * 6.5); }     /* 299px */
+.key-numpad0   { width: calc(var(--key-unit) * 2); }       /* 92px */
+.key-numpadEnter { width: var(--key-unit); height: calc(var(--key-unit) * 2 + var(--key-gap)); aspect-ratio: auto; }
+.key-numpadPlus  { width: var(--key-unit); height: calc(var(--key-unit) * 2 + var(--key-gap)); aspect-ratio: auto; }
+.key-nav       { width: var(--key-unit); }  /* Insert, Home, PgUp, Del, End, PgDn */
+
+/* Teclas duplas (Enter numpad, + numpad) - altura de 2 linhas */
+.key-tall {
+  height: calc(var(--key-unit) * 2 + var(--key-gap));
+  aspect-ratio: auto;
+}
+
+/* ==========================================================================
+   Estados das Teclas
+   ========================================================================== */
+.key-pressed {
+  background: #3b82f6 !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+  transform: translateY(1px) scale(0.98);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(59, 130, 246, 0.3) !important;
+}
+.key-pressed .key-main, .key-pressed .key-sub, .key-pressed .key-icon { color: #fff !important; opacity: 1 !important; }
+
+.key-tested {
+  background: #10b981 !important;
+  border-color: #059669 !important;
+  color: #fff !important;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(16, 185, 129, 0.15) !important;
+}
+.key-tested .key-main, .key-tested .key-sub, .key-tested .key-icon { color: #fff !important; opacity: 1 !important; }
+
+.key:not(.key-tested):not(.key-pressed):hover { background: #2a2a45; border-color: #353550; }
+.key:not(.key-tested):not(.key-pressed):active { transform: translateY(1px) scale(0.98); background: #2a2a45; }
+
+/* ==========================================================================
+   Tema Claro
+   ========================================================================== */
+[data-theme="light"] .keyboard-container-physical {
+  background: #f8f9fb;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+[data-theme="light"] .key {
+  background: #fff; border-color: #e4e4eb; color: #2d2d3d;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(0, 0, 0, 0.02);
+}
+[data-theme="light"] .key:hover:not(.key-tested):not(.key-pressed) { background: #f5f5fa; border-color: #d8d8e4; }
+[data-theme="light"] .key:active:not(.key-tested):not(.key-pressed) { background: #ebebf2; }
+[data-theme="light"] .key-pressed { background: #3b82f6 !important; border-color: #2563eb !important; color: #fff !important; }
+[data-theme="light"] .key-tested { background: #10b981 !important; border-color: #059669 !important; color: #fff !important; }
+[data-theme="light"] .keyboard-container-physical { border-bottom-color: rgba(0, 0, 0, 0.06); }
+[data-theme="light"] .pressed-keys { background: #f0f0f5; border-color: #e4e4eb; color: #3b82f6; }
+[data-theme="light"] .progress-bar { background: #e4e4eb; }
+[data-theme="light"] .progress-label { color: #6b6b7b; }
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+@media (max-width: 768px) {
+  .keyboard-test-wrapper { max-width: 100%; padding: 0 0.5rem; }
+  .keyboard-container-physical { padding: 16px 12px 12px; border-radius: 12px; }
+  .keyboard-header { gap: 12px; margin-bottom: 16px; padding-bottom: 12px; }
+  .keyboard-layout { gap: 5px; }
+  .kbd-row { gap: 3px; }
+  .key { --key-unit: 38px; --key-gap: 3px; width: var(--key-unit); height: var(--key-unit); min-width: var(--key-unit); font-size: 11px; border-radius: 6px; }
+  .key-main { font-size: 11px; } .key-sub { font-size: 8px; } .key-icon { font-size: 12px; }
+  .key-tab { width: calc(var(--key-unit) * 1.25); }
+  .key-caps { width: calc(var(--key-unit) * 1.25); }
+  .key-shift { width: calc(var(--key-unit) * 1.75); }
+  .key-bs { width: calc(var(--key-unit) * 1.25); }
+  .key-enter { width: calc(var(--key-unit) * 2.25); }
+  .key-space { width: calc(var(--key-unit) * 6.5); }
+  .key-numpad0 { width: calc(var(--key-unit) * 2); }
+  .key-numpadEnter { width: var(--key-unit); height: calc(var(--key-unit) * 2 + var(--key-gap)); aspect-ratio: auto; }
+  .key-numpadPlus { width: var(--key-unit); height: calc(var(--key-unit) * 2 + var(--key-gap)); aspect-ratio: auto; }
+  .progress-bar { height: 5px; }
+  .pressed-keys { font-size: 12px; padding: 10px 12px; min-height: 28px; }
+  .progress-label { font-size: 12px; }
+  .kbd-row.row-numbers   { padding-left: calc(var(--key-unit) * 0.25); }
+  .kbd-row.row-qwerty    { padding-left: calc(var(--key-unit) * 0.5); }
+  .kbd-row.row-asdf      { padding-left: calc(var(--key-unit) * 0.75); }
+  .kbd-row.row-zxcv      { padding-left: calc(var(--key-unit) * 1.25); }
+  .kbd-row.row-arrows    { padding-left: calc(var(--key-unit) * 4.5); }
+}
+
+/* Limpar estilos antigos */
+.keyboard-container, .ghosting-info, .combo-list, .combo-item, .combo-result,
+.key-wide, .key-wider, .key-widest, .key-backspace, .key-caps-old, .key-tab-old,
+.key-shift-old, .key-enter-old, .key-space-old, .key-numpad-0, .key-numpad-enter,
+.key-numpad-plus, .key-tall { display: none !important; }

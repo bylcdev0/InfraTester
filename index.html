@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InfraTester - Teste completo de componentes físicos do computador em uma única página">
+  <meta name="theme-color" content="#3b82f6">
+  <!-- Content Security Policy - restringe fontes de scripts, estilos e conexões -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.google.com https://cloudflare.com https://www.msftconnecttest.com; media-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <!-- Permissions Policy - controla acesso a APIs sensíveis -->
+  <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(self), clipboard-read=(), clipboard-write=(), geolocation=(), gyroscope=(), hid=(), microphone=(self), midi=(), payment=(), publickey-credentials-get=(), usb=()">
+  <title>InfraTester | Testes de Componentes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="nav">
+      <a href="#" class="logo">
+        <div class="logo-icon">IT</div>
+        <span>InfraTester</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#teclado">Teclado</a>
+        <a href="#mouse">Mouse</a>
+        <a href="#camera">Câmera</a>
+        <a href="#audio">Áudio</a>
+        <a href="#bluetooth">Bluetooth</a>
+        <a href="#wifi">WiFi</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Escuro</span>
+      </button>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-badge">Teste seus componentes agora</span>
+      <h1>Testes de componentes <span class="highlight">em uma só página</span></h1>
+      <p>Valide teclado, mouse, câmera, áudio, bluetooth e WiFi do seu equipamento de forma simples, rápida e visual.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" id="startAll">Iniciar todos os testes</button>
+        <button class="btn btn-secondary btn-lg" id="scrollTests">Ver testes disponíveis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid de testes (landing) -->
+  <section class="section" id="testes">
+    <div class="container">
+      <div class="section-header slide-up">
+        <h2>🛠️ Testes disponíveis</h2>
+        <p>Escolha o componente que deseja validar abaixo. Todos os testes rodam diretamente no navegador.</p>
+      </div>
+
+      <div class="test-grid">
+        <article class="test-card fade-in">
+          <div class="test-icon">⌨️</div>
+          <h3>Teclado ABNT2</h3>
+          <p>Teste todas as teclas com layout físico real. Detecção de ghosting e barra de progresso.</p>
+          <a href="#teclado" class="btn btn-primary">Abrir teste</a>
+        </article>
+
+        <article class="test-card fade-in delay-1">
+          <div class="test-icon">🖱️</div>
+          <h3>Mouse</h3>
+          <p>Valide cliques esquerdo, direito, central, laterais, rolagem e movimento do cursor.</p>
+          <a href="#mouse" class="btn btn-primary">Abrir teste</a>
+        </article>
+
+        <article class="test-card fade-in delay-2">
+          <div class="test-icon">📷</div>
+          <h3>Câmera</h3>
+          <p>Teste sua webcam com preview em tempo real e troca de dispositivo.</p>
+          <a href="#camera" class="btn btn-primary">Abrir teste</a>
+        </article>
+
+        <article class="test-card fade-in delay-3">
+          <div class="test-icon">🔊</div>
+          <h3>Áudio</h3>
+          <p>Teste saída (alto-falantes) e entrada (microfone) com gravação e reprodução.</p>
+          <a href="#audio" class="btn btn-primary">Abrir teste</a>
+        </article>
+
+        <article class="test-card fade-in delay-4">
+          <div class="test-icon">📶</div>
+          <h3>Bluetooth</h3>
+          <p>Valide se o Bluetooth existe, está operável e busque dispositivos próximos.</p>
+          <a href="#bluetooth" class="btn btn-primary">Abrir teste</a>
+        </article>
+
+        <article class="test-card fade-in delay-5">
+          <div class="test-icon">📡</div>
+          <h3>WiFi / Rede</h3>
+          <p>Teste conectividade, DNS e latência contra servidores confiáveis.</p>
+          <a href="#wifi" class="btn btn-primary">Abrir teste</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teclado -->
+  <section class="section" id="teclado">
+    <div class="container">
+      <header class="test-section-header fade-in">
+        <h2>⌨️ Teste de Teclado ABNT2</h2>
+        <p>Layout físico real contínuo com 104+ teclas. Teste todas as teclas e acompanhe o progresso.</p>
+      </header>
+
+      <div class="card fade-in">
+        <div class="keyboard-test-wrapper">
+          <div class="keyboard-container-physical">
+            <div class="keyboard-header">
+              <div class="progress">
+                <div class="progress-label">
+                  <span class="progress-text" id="progressText">Teclas testadas: 0 / 0</span>
+                  <span class="progress-value" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar" id="progressFill" style="width: 0%;"></div>
+              </div>
+
+              <div class="pressed-keys" id="pressedKeys">Pressione uma tecla para começar...</div>
+            </div>
+
+            <div class="keyboard-layout" id="keyboardRows"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mouse -->
+  <section class="section" id="mouse">
+    <div class="container">
+      <header class="test-section-header fade-in">
+        <h2>🖱️ Teste de Mouse</h2>
+        <p>Valide cliques, botões laterais, rolagem e movimento do cursor em tempo real.</p>
+      </header>
+
+      <div class="card fade-in">
+        <div class="mouse-stage" id="mouseStage">
+          <div class="mouse-pointer" id="mousePointer"></div>
+        </div>
+        
+        <div class="mouse-coords" id="mouseCoords">
+          <span>X: <span id="mouseX">0</span></span>
+          <span>Y: <span id="mouseY">0</span></span>
+        </div>
+        
+        <div class="mouse-test-grid">
+          <div class="mouse-btn" data-btn="left">
+            <kbd>Esquerdo</kbd>
+            <span class="mouse-btn-label">Clique Esquerdo</span>
+          </div>
+          <div class="mouse-btn" data-btn="right">
+            <kbd>Direito</kbd>
+            <span class="mouse-btn-label">Clique Direito</span>
+          </div>
+          <div class="mouse-btn" data-btn="middle">
+            <kbd>Central</kbd>
+            <span class="mouse-btn-label">Clique Central</span>
+          </div>
+          <div class="mouse-btn" data-btn="back">
+            <kbd>Voltar</kbd>
+            <span class="mouse-btn-label">Botão X1</span>
+          </div>
+          <div class="mouse-btn" data-btn="forward">
+            <kbd>Avançar</kbd>
+            <span class="mouse-btn-label">Botão X2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Câmera -->
+  <section class="section" id="camera">
+    <div class="container">
+      <header class="test-section-header fade-in">
+        <h2>📷 Teste de Câmera</h2>
+        <p>Verifique sua webcam com preview em tempo real e troca de dispositivo.</p>
+      </header>
+
+      <div class="card fade-in">
+        <div class="camera-container">
+          <video class="camera-preview" id="cameraVideo" autoplay playsinline muted></video>
+          <div class="camera-controls">
+            <button class="btn btn-primary" id="startCamera">Iniciar câmera</button>
+            <button class="btn btn-secondary" id="stopCamera">Parar</button>
+            <button class="btn btn-secondary" id="switchCamera">Trocar câmera</button>
+          </div>
+          <div class="camera-status" id="cameraStatus">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span>Câmera não iniciada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áudio -->
+  <section class="section" id="audio">
+    <div class="container">
+      <header class="test-section-header fade-in">
+        <h2>🔊 Teste de Áudio</h2>
+        <p>Teste saída (alto-falantes) e entrada (microfone) com visualizador e gravação.</p>
+      </header>
+
+      <div class="card fade-in">
+        <div class="audio-section">
+          <article class="audio-card">
+            <h4>🔊 Saída de Áudio</h4>
+            <p>Clique para ouvir um tom de teste (440 Hz) e validar seus alto-falantes.</p>
+            <button class="btn btn-primary" id="playTone">Tocar som de teste</button>
+          </article>
+
+          <article class="audio-card">
+            <h4>🎤 Entrada de Áudio (Microfone)</h4>
+            <p>Grave um áudio curto e reproduza para validar seu microfone.</p>
+            <div class="audio-visualizer" id="audioVisualizer">
+              <div class="audio-wave" id="audioWave"></div>
+            </div>
+            <div class="audio-controls">
+              <button class="btn btn-danger" id="btnRecord">Gravar áudio</button>
+              <button class="btn btn-secondary" id="btnStopRecord" disabled>Parar</button>
+              <button class="btn btn-secondary" id="btnPlayRecord" disabled>▶ Reproduzir gravação</button>
+            </div>
+            <div class="audio-status" id="audioStatus">Aguardando gravação...</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bluetooth -->
+  <section class="section" id="bluetooth">
+    <div class="container">
+      <header class="test-section-header fade-in">
+        <h2>📶 Teste de Bluetooth</h2>
+        <p>Valide se o Bluetooth está presente, operável e busque dispositivos próximos.</p>
+      </header>
+
+      <div class="card fade-in">
+        <div class="tech-test-card">
+          <h4>🔍 Status do Bluetooth</h4>
+          <p>Verificando suporte à API Web Bluetooth e disponibilidade do adaptador.</p>
+          <div class="tech-result">
+            <div class="status-badge status-badge--pending" id="btBadge">
+              <span class="status-dot"></span>
+              <span id="btText">Verificando...</span>
+            </div>
+          </div>
+          <div class="tech-result">
+            <button class="btn btn-primary" id="btScan">Buscar dispositivos Bluetooth</button>
+          </div>
+          <div id="btDevices" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WiFi -->
+  <section class="section" id="wifi">
+    <div class="container">
+      <header class="test-section-header fade-in">
+        <h2>📡 Teste de WiFi / Rede</h2>
+        <p>Teste conectividade, DNS e latência contra servidores confiáveis.</p>
+      </header>
+
+      <div class="card fade-in">
+        <div class="tech-test-card">
+          <h4>🌐 Conectividade de Rede</h4>
+          <p>Medindo latência e disponibilidade via HTTP para endpoints confiáveis.</p>
+          <button class="btn btn-primary" id="runWifiTest">Iniciar teste de rede</button>
+          <div class="wifi-metrics" id="wifiMetrics"></div>
+          <div id="wifiResult" style="margin-top:1rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>InfraTester — Testes de componentes físicos em uma única página. &copy; 2026</p>
+    <div class="footer-links">
+      <a href="#">Privacidade</a>
+      <a href="#">Termos</a>
+      <a href="#">Contato</a>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/mouse.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/bluetooth.js"></script>
+  <script src="js/wifi.js"></script>
+</body>
+</html>
