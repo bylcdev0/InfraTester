@@ -1,0 +1,91 @@
+name: 💡 Feature Request
+description: Sugira uma nova funcionalidade ou melhoria
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pela sugestão! Descreva sua ideia abaixo.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema / Dor
+      description: Qual problema isso resolve? Qual a dor do usuário?
+      placeholder: Ex: Usuários não sabem qual tecla está com ghosting sem testar todas...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução Proposta
+      description: Como você imagina que funcionaria?
+      placeholder: Ex: Adicionar um heatmap visual no teclado mostrando teclas com ghosting em vermelho...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas Consideradas
+      description: Outras abordagens que você pensou?
+      placeholder: Ex: Tooltip nas teclas, lista separada, indicador numérico...
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área do Projeto
+      options:
+        - Teclado (Keyboard)
+        - Mouse
+        - Câmera
+        - Áudio
+        - Bluetooth
+        - WiFi/Rede
+        - UI/UX Geral
+        - Design System / CSS
+        - Acessibilidade
+        - Performance
+        - Documentação
+        - Deploy / CI/CD
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridade Sugerida
+      options:
+        - Baixa (nice to have)
+        - Média (melhoria significativa)
+        - Alta (resolve problema crítico)
+        - Crítica (bloqueia uso)
+    validations:
+      required: true
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: Mockups / Referências
+      description: Links para imagens, Figma, sites de referência, sketches
+      placeholder: |
+        - https://exemplo.com/referencia
+        - Anexe screenshots se tiver
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Disponibilidade para Contribuir
+      options:
+        - label: Posso implementar (preciso de orientação)
+        - label: Posso testar e dar feedback
+        - label: Apenas sugerindo a ideia
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Contexto Adicional
+      description: Qualquer info extra

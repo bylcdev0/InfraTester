@@ -1,0 +1,120 @@
+name: 🐛 Bug Report
+description: Reporte um bug ou comportamento inesperado
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! Preencha os campos abaixo para nos ajudar a reproduzir e corrigir.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do Bug
+      description: O que está acontecendo de errado?
+      placeholder: Ex: Ao pressionar a tecla Backtick (`), ela não fica verde...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para Reproduzir
+      description: Passos mínimos para reproduzir o problema
+      placeholder: |
+        1. Acesse https://bylcdev0.github.io/InfraTester/
+        2. Vá na seção Teclado
+        3. Pressione a tecla ` (Backtick)
+        4. Observe que não fica verde
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento Esperado
+      description: O que deveria acontecer?
+      placeholder: A tecla deveria ficar azul ao pressionar e verde ao soltar
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento Real
+      description: O que acontece de fato?
+      placeholder: A tecla não responde, fica cinza o tempo todo
+    validations:
+      required: true
+
+  - type: dropdown
+    id: test_section
+    attributes:
+      label: Seção do Teste
+      description: Em qual teste o bug ocorre?
+      options:
+        - Teclado (Keyboard)
+        - Mouse
+        - Câmera
+        - Áudio
+        - Bluetooth
+        - WiFi/Rede
+        - Geral/Layout
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Navegador
+      options:
+        - Chrome
+        - Firefox
+        - Safari
+        - Edge
+        - Outro
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Sistema Operacional
+      options:
+        - Windows 10/11
+        - macOS
+        - Linux (Ubuntu, Fedora, etc.)
+        - Android
+        - iOS
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: console_logs
+    attributes:
+      label: Logs do Console (se houver)
+      description: Cole erros do DevTools (F12 → Console)
+      render: shell
+      placeholder: |
+        Erro: Uncaught TypeError: Cannot read property 'classList' of null
+        at handleKeyDown (keyboard.js:123)
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Verificações
+      options:
+        - label: Testado na versão mais recente do site (main branch)
+          required: true
+        - label: Reproduzível consistentemente
+          required: true
+        - label: Não é duplicata de issue existente
+          required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Contexto Adicional
+      description: Screenshots, vídeos, links, ou qualquer info extra

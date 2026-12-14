@@ -1,0 +1,91 @@
+# GitHub Repository Settings
+# Use com: gh repo edit --json {...} ou manualmente nas Settings
+
+repository:
+  name: InfraTester
+  description: "🔧 Teste completo de componentes físicos do computador em uma única página web. Teclado, Mouse, Câmera, Áudio, Bluetooth, WiFi — tudo no navegador."
+  homepage: "https://bylcdev0.github.io/InfraTester/"
+  topics:
+    - hardware-testing
+    - keyboard-test
+    - mouse-test
+    - camera-test
+    - audio-test
+    - bluetooth-test
+    - network-test
+    - web-apis
+    - vanilla-js
+    - css-design-system
+    - accessibility
+    - pwa
+    - privacy-first
+  has_issues: true
+  has_projects: false
+  has_wiki: false
+  has_downloads: false
+  has_discussions: true
+  archived: false
+  allow_squash_merge: true
+  allow_merge_commit: false
+  allow_rebase_merge: true
+  allow_auto_merge: true
+  delete_branch_on_merge: true
+  allow_update_branch: true
+  enable_vulnerability_alerts: true
+  enable_automated_security_fixes: true
+  enable_dependabot_alerts: true
+  enable_dependabot_security_updates: true
+
+branch_protection:
+  - pattern: "main"
+    required_status_checks:
+      strict: true
+      contexts: []  # Adicione checks quando tiver CI
+    enforce_admins: false
+    required_pull_request_reviews:
+      required_approving_review_count: 1
+      dismiss_stale_reviews: true
+      require_code_owner_reviews: false
+    restrictions: null
+    required_linear_history: true
+    allow_force_pushes: false
+    allow_deletions: false
+    required_conversation_resolution: true
+
+labels:
+  - name: "bug"
+    color: "d73a4a"
+    description: "Algo não está funcionando"
+  - name: "enhancement"
+    color: "a2eeef"
+    description: "Nova funcionalidade ou melhoria"
+  - name: "documentation"
+    color: "d4c5f9"
+    description: "Melhorias na documentação"
+  - name: "good first issue"
+    color: "7057ff"
+    description: "Bom para contribuidores iniciantes"
+  - name: "help wanted"
+    color: "ffcc00"
+    description: "Precisa de ajuda da comunidade"
+  - name: "accessibility"
+    color: "fbca04"
+    description: "Relacionado a acessibilidade (a11y)"
+  - name: "design"
+    color: "b60205"
+    description: "UI/UX, CSS, visual"
+  - name: "security"
+    color: "000000"
+    description: "Relacionado a segurança"
+  - name: "dependencies"
+    color: "0366d6"
+    description: "Atualizações de dependências"
+  - name: "performance"
+    color: "ff9f1a"
+    description: "Otimizações de performance"
+  - name: "refactor"
+    color: "1d76db"
+    description: "Refatoração de código"
+  - name: "question"
+    color: "cccccc"
+    description: "Dúvida ou discussão"
